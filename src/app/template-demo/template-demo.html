@@ -1,0 +1,57 @@
+<div class="form-container">
+  <form (ngSubmit)="onSubmit(myForm)" #myForm="ngForm">
+    <input
+      class="input-box"
+      name="username"
+      [(ngModel)]="username"
+      #userRef="ngModel"
+      placeholder="Enter username"
+      required
+      minlength="3">
+
+    <small class="error" *ngIf="userRef.touched && userRef.errors?.['minlength']">
+      Username must be at least 3 characters long.
+    </small>
+
+    <input class="input-box" type="email" name="email" [(ngModel)]="email" placeholder="Enter email" required email>
+
+    <input class="input-box" type="password" name="password" [(ngModel)]="password" placeholder="Enter password" required minlength="6">
+
+    <select class="input-box" name="role" [(ngModel)]="role" required>
+      <option value="" disabled selected>Select role</option>
+      <option value="admin">Admin</option>
+      <option value="user">User</option>
+      <option value="guest">Guest</option>
+    </select>
+
+    <div class="gender-radio">
+      <label>Gender:</label>
+      <input type="radio" name="gender" [(ngModel)]="gender" value="Male" required> Male
+      <input type="radio" name="gender" [(ngModel)]="gender" value="Female"> Female
+    </div>
+
+    <select class="input-box" name="status" [(ngModel)]="status" required>
+      <option value="" disabled selected>Select Status</option>
+      <option value="Permanent">Permanent</option>
+      <option value="Probationary">Probationary</option>
+    </select>
+
+    <textarea class="input-box" name="comments" [(ngModel)]="comments" placeholder="Comments (Notes)"></textarea>
+
+    <input *ngIf="!submitted" class="btn" type="submit" value="Submit" [disabled]="!myForm.valid">
+  </form>
+
+  <div *ngIf="submitted" class="result-display">
+    <h3>Form Submission Results</h3>
+    <div class="result-item"><strong>Username:</strong> {{ username }}</div>
+    <div class="result-item"><strong>Email:</strong> {{ email }}</div>
+    <div class="result-item"><strong>Role:</strong> {{ role }}</div>
+    <div class="result-item"><strong>Gender:</strong> {{ gender }}</div>
+    <div class="result-item"><strong>Status:</strong> {{ status }}</div>
+    <div class="result-item"><strong>Comments:</strong> {{ comments }}</div>
+  </div>
+</div>
+
+<div *ngIf="showSuccess" class="success-toast">
+  Successfully Submitted!
+</div>
